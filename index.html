@@ -1,0 +1,413 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"/&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/&gt;</p>
+<p class="p1">&lt;title&gt;EUR/USD · Yield Dashboard&lt;/title&gt;</p>
+<p class="p1">&lt;link rel="preconnect" href="https://fonts.googleapis.com"/&gt;</p>
+<p class="p1">&lt;link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&amp;family=IBM+Plex+Sans:wght@300;400;500&amp;display=swap" rel="stylesheet"/&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}</p>
+<p class="p1">html{-webkit-text-size-adjust:100%}</p>
+<p class="p1">body{background:#05080f;color:#f1f5f9;font-family:'IBM Plex Sans',sans-serif;min-height:100vh;padding:0 0 48px}</p>
+<p class="p1">:root{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--bg:#05080f;--card:#0b1120;--card2:#0f1929;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--border:rgba(255,255,255,0.06);--borderhi:rgba(255,255,255,0.13);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--cyan:#38bdf8;--purple:#818cf8;--green:#34d399;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--red:#f87171;--amber:#fbbf24;--white:#f1f5f9;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--muted:#475569;--muted2:#2d3f55;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>--mono:'IBM Plex Mono',monospace;</p>
+<p class="p1">}</p>
+<p class="p1">.wrap{max-width:820px;margin:0 auto;padding:22px 16px 0}</p>
+<p class="p1">.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}</p>
+<p class="p1">.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:24px}</p>
+<p class="p1">.tile{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px}</p>
+<p class="p1">.tile-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:8px}</p>
+<p class="p1">.tile-val{font-family:var(--mono);font-size:24px;font-weight:600;line-height:1}</p>
+<p class="p1">.tile-sub{font-size:11px;color:var(--muted);margin-top:5px}</p>
+<p class="p1">.hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px;gap:12px}</p>
+<p class="p1">.hdr-left .eyebrow{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--cyan);margin-bottom:7px;text-transform:uppercase}</p>
+<p class="p1">.hdr-left h1{font-family:var(--mono);font-size:22px;font-weight:600;letter-spacing:-.01em}</p>
+<p class="p1">.hdr-left p{font-size:12px;color:var(--muted);margin-top:5px}</p>
+<p class="p1">.hdr-right{display:flex;flex-direction:column;align-items:center;gap:8px;flex-shrink:0}</p>
+<p class="p1">.btn-refresh{background:transparent;border:1px solid var(--borderhi);border-radius:7px;padding:6px 12px;color:var(--cyan);font-family:var(--mono);font-size:9px;letter-spacing:.08em;cursor:pointer;white-space:nowrap}</p>
+<p class="p1">.btn-refresh:disabled{color:var(--muted);cursor:default}</p>
+<p class="p1">.live-bar{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}</p>
+<p class="p1">.live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0}</p>
+<p class="p1">.live-dot.cached{background:var(--amber)}</p>
+<p class="p1">@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}</p>
+<p class="p1">.live-dot{animation:pulse 2s ease-in-out infinite}</p>
+<p class="p1">.live-txt{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--muted)}</p>
+<p class="p1">.warn-txt{font-size:11px;color:var(--amber)}</p>
+<p class="p1">.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:22px}</p>
+<p class="p1">.card-lbl{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}</p>
+<p class="p1">.card-sub{font-size:11px;color:var(--muted);margin-top:4px;margin-bottom:18px}</p>
+<p class="p1">.bias-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}</p>
+<p class="p1">.bias-badge{font-family:var(--mono);font-size:16px;font-weight:700;border-radius:7px;padding:4px 14px;border:1px solid}</p>
+<p class="p1">.seg-bar{display:flex;gap:3px;margin-bottom:6px}</p>
+<p class="p1">.seg{flex:1;height:5px;border-radius:2px;background:var(--muted2);transition:background .5s}</p>
+<p class="p1">.seg-labels{display:flex;justify-content:space-between;margin-bottom:18px}</p>
+<p class="p1">.seg-lbl{font-family:var(--mono);font-size:9px}</p>
+<p class="p1">.divider{height:1px;background:var(--border);margin-bottom:14px}</p>
+<p class="p1">.reason{display:flex;align-items:flex-start;gap:10px;margin-bottom:9px}</p>
+<p class="p1">.reason-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:4px}</p>
+<p class="p1">.reason-txt{font-size:12px;color:var(--muted);line-height:1.5}</p>
+<p class="p1">.pip-strip{display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 14px;background:var(--card2);border-radius:9px}</p>
+<p class="p1">.pip-arrow{font-size:20px}</p>
+<p class="p1">.pip-val{font-family:var(--mono);font-size:12px;font-weight:600}</p>
+<p class="p1">.pip-sub{font-size:11px;color:var(--muted);margin-top:2px}</p>
+<p class="p1">.stat-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:18px;border-radius:10px;overflow:hidden;border:1px solid var(--border)}</p>
+<p class="p1">.stat-cell{background:var(--card2);padding:12px 10px;text-align:center;border-right:1px solid var(--border)}</p>
+<p class="p1">.stat-cell:last-child{border-right:none}</p>
+<p class="p1">.stat-cell.hi{background:rgba(56,189,248,.08)}</p>
+<p class="p1">.stat-v{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--white)}</p>
+<p class="p1">.stat-cell.hi .stat-v{color:var(--cyan)}</p>
+<p class="p1">.stat-l{font-family:var(--mono);font-size:9px;color:var(--muted);margin-top:3px}</p>
+<p class="p1">.stat-s{font-size:9px;color:var(--muted)}</p>
+<p class="p1">.footer{font-family:var(--mono);font-size:9px;color:var(--muted2);line-height:1.9;border-top:1px solid var(--border);padding-top:14px}</p>
+<p class="p1">canvas{display:block;width:100%;border-radius:4px}</p>
+<p class="p1">#ring-svg{display:block}</p>
+<p class="p1">#ring-progress{transform-origin:50% 50%;transform:rotate(-90deg);transition:stroke-dashoffset 1s linear,stroke .3s}</p>
+<p class="p1">#loading{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg)}</p>
+<p class="p1">.spin{width:36px;height:36px;border-radius:50%;border:3px solid var(--muted2);border-top-color:var(--cyan);animation:spin .9s linear infinite}</p>
+<p class="p1">@keyframes spin{to{transform:rotate(360deg)}}</p>
+<p class="p1">.loading-txt{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.12em}</p>
+<p class="p1">#app{display:none}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="loading"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="spin"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="loading-txt"&gt;FETCHING LIVE DATA…&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="app"&gt;</p>
+<p class="p1">&lt;div class="wrap"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="hdr"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="hdr-left"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="eyebrow"&gt;Transatlantic Macro · EUR/USD&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1&gt;Yield Spread Dashboard&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;p&gt;US 10Y vs German Bund — spread-implied bias&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="hdr-right"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;svg id="ring-svg" width="38" height="38" viewBox="0 0 38 38"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;circle cx="19" cy="19" r="15" fill="none" stroke="#2d3f55" stroke-width="2.5"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;circle id="ring-progress" cx="19" cy="19" r="15" fill="none"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>stroke-dasharray="94.25" stroke-dashoffset="94.25"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;text id="ring-txt" x="19" y="23" text-anchor="middle"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>style="font-family:var(--mono);font-size:9px;fill:var(--muted);font-weight:500"&gt;30s&lt;/text&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn-refresh" id="btn-refresh" onclick="manualRefresh()"&gt;↻ NOW&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="live-bar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="live-dot" id="live-dot"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="live-txt" id="live-txt"&gt;LIVE · —&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;span class="warn-txt" id="warn-txt" style="display:none"&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="grid2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="tile"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="tile-lbl"&gt;US 10Y Treasury&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="tile-val" id="t-us10y" style="color:var(--cyan)"&gt;—&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="tile-sub"&gt;Federal Reserve&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="tile"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="tile-lbl"&gt;German 10Y Bund&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="tile-val" id="t-de10y" style="color:var(--purple)"&gt;—&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="tile-sub"&gt;European Central Bank&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="grid3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="tile"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="tile-lbl"&gt;Spread&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="tile-val" id="t-spread" style="color:var(--green)"&gt;—&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="tile-sub"&gt;US minus DE&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="tile"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="tile-lbl"&gt;5Y Percentile&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="tile-val" id="t-perc" style="color:var(--amber)"&gt;—&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="tile-sub"&gt;101–227 bps range&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="tile"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="tile-lbl"&gt;EUR/USD Spot&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="tile-val" id="t-eurusd" style="color:var(--white)"&gt;—&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="tile-sub"&gt;Approx.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card" id="bias-card" style="border-left:3px solid var(--amber)"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bias-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card-lbl" style="margin-bottom:0"&gt;EUR/USD Directional Bias&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="bias-badge" id="bias-badge" style="color:var(--amber);border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.1)"&gt;—&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="seg-bar" id="seg-bar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="seg" data-n="-4"&gt;&lt;/div&gt;&lt;div class="seg" data-n="-3"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="seg" data-n="-2"&gt;&lt;/div&gt;&lt;div class="seg" data-n="-1"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="seg" data-n="0"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="seg" data-n="1"&gt;&lt;/div&gt;&lt;div class="seg" data-n="2"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="seg" data-n="3"&gt;&lt;/div&gt;&lt;div class="seg" data-n="4"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="seg-labels"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="seg-lbl" style="color:var(--red)"&gt;← BEARISH&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="seg-lbl" id="conviction-txt" style="color:var(--muted)"&gt;CONVICTION —&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span class="seg-lbl" style="color:var(--green)"&gt;BULLISH →&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="divider"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="reasons"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:4px"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-lbl" style="margin-bottom:0"&gt;EUR/USD Spread-Implied Path&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-sub" style="margin-bottom:0"&gt;Shaded band = uncertainty range · widens over time&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div id="pip-badge" style="font-family:var(--mono);font-size:10px;background:rgba(52,211,153,.1);color:var(--green);border-radius:5px;padding:3px 9px;flex-shrink:0;margin-top:2px"&gt;— pips&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;canvas id="proj-canvas" height="230"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="pip-strip"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="pip-arrow" id="pip-arrow"&gt;—&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="pip-val" id="pip-val" style="color:var(--green)"&gt;—&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="pip-sub" id="pip-sub"&gt;— · indicative only, not a forecast&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card-lbl"&gt;US–DE 10Y Spread · 5-Year History&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="card-sub"&gt;Narrower spread historically precedes EUR/USD strength. Current near 5Y lows.&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;canvas id="hist-canvas" height="200"&gt;&lt;/canvas&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="stat-strip"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat-cell"&gt;&lt;div class="stat-v"&gt;101 bps&lt;/div&gt;&lt;div class="stat-l"&gt;MIN&lt;/div&gt;&lt;div class="stat-s"&gt;Apr 2023&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat-cell"&gt;&lt;div class="stat-v"&gt;227 bps&lt;/div&gt;&lt;div class="stat-l"&gt;MAX&lt;/div&gt;&lt;div class="stat-s"&gt;Dec 2024&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat-cell"&gt;&lt;div class="stat-v"&gt;169 bps&lt;/div&gt;&lt;div class="stat-l"&gt;MEAN&lt;/div&gt;&lt;div class="stat-s"&gt;5Y avg&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="stat-cell hi"&gt;&lt;div class="stat-v" id="stat-now"&gt;—&lt;/div&gt;&lt;div class="stat-l"&gt;NOW&lt;/div&gt;&lt;div class="stat-s" id="stat-perc"&gt;—&lt;/div&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="footer"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;AUTO-REFRESH EVERY 30 SECONDS · LAST UPDATED &lt;span id="stamp"&gt;—&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;US TREASURY / ECB / FX SPOT APPROX · SCORE ±4: SPREAD + 5Y PERCENTILE + MOMENTUM&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div&gt;PROJECTION ILLUSTRATIVE ONLY · NOT FINANCIAL ADVICE&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">'use strict';</p>
+<p class="p1">const C={bg:'#05080f',card:'#0b1120',card2:'#0f1929',border:'rgba(255,255,255,0.06)',borderHi:'rgba(255,255,255,0.13)',cyan:'#38bdf8',purple:'#818cf8',green:'#34d399',red:'#f87171',amber:'#fbbf24',white:'#f1f5f9',muted:'#475569',muted2:'#2d3f55'};</p>
+<p class="p1">function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v));}</p>
+<p class="p1">function pct(v,lo,hi){return clamp(Math.round(((v-lo)/(hi-lo))*100),0,100);}</p>
+<p class="p1">function hex2rgba(hex,a){const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);return`rgba(${r},${g},${b},${a})`;}</p>
+<p class="p1">function calcBias(spread,percentile,momentum){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let score=0,reasons=[];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(spread&gt;180){score-=2;reasons.push({t:'Spread &gt;180 bps — USD yield dominance',d:-1});}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else if(spread&gt;150){score-=1;reasons.push({t:'Spread &gt;150 bps — mild USD advantage',d:-1});}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else if(spread&lt;120){score+=2;reasons.push({t:'Spread &lt;120 bps — EUR/USD structural bid',d:1});}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else if(spread&lt;140){score+=1;reasons.push({t:'Spread narrowing — EUR/USD support building',d:1});}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else{reasons.push({t:'Spread in 140–150 bps neutral zone',d:0});}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(percentile&lt;25){score+=2;reasons.push({t:percentile+'th pct — near 5Y lows, EUR tailwind',d:1});}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else if(percentile&gt;75){score-=2;reasons.push({t:percentile+'th pct — near 5Y highs, USD dominant',d:-1});}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else{reasons.push({t:percentile+'th pct — mid-range, no clear extremes',d:0});}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(momentum&lt;-10){score+=1;reasons.push({t:'Spread compressing — short-term EUR/USD bid',d:1});}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else if(momentum&gt;10){score-=1;reasons.push({t:'Spread widening — EUR/USD under pressure',d:-1});}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const label=score&gt;=3?'BULLISH':score&gt;=1?'LEAN BULL':score&lt;=-3?'BEARISH':score&lt;=-1?'LEAN BEAR':'NEUTRAL';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const color=label.indexOf('BULL')&gt;=0?C.green:label.indexOf('BEAR')&gt;=0?C.red:C.amber;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return{score,label,color,conviction:Math.min(Math.abs(score)/4,1),reasons};</p>
+<p class="p1">}</p>
+<p class="p1">function buildProj(bias,base){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const sessions=['Now','Asia','London','NY Open','NY Close','T+1','T+2','T+3'];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let p=base;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>return sessions.map(function(s,i){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const drift=i===0?0:bias.score*0.0007+(Math.random()-0.5)*0.001;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>p=i===0?p:parseFloat((p+drift).toFixed(5));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const b=0.0025+i*0.0004;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return{s,price:p,upper:parseFloat((p+b).toFixed(5)),lower:parseFloat((p-b).toFixed(5))};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1">}</p>
+<p class="p1">const HIST=[</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{q:"Q4'20",v:155},{q:"Q1'21",v:168},{q:"Q2'21",v:175},{q:"Q3'21",v:162},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{q:"Q4'21",v:165},{q:"Q1'22",v:170},{q:"Q2'22",v:195},{q:"Q3'22",v:185},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{q:"Q4'22",v:178},{q:"Q1'23",v:110},{q:"Q2'23",v:125},{q:"Q3'23",v:188},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{q:"Q4'23",v:196},{q:"Q1'24",v:200},{q:"Q2'24",v:190},{q:"Q3'24",v:207},</p>
+<p class="p1"><span class="Apple-converted-space">  </span>{q:"Q4'24",v:227},{q:"Q1'25",v:195},{q:"Q2'25",v:165},{q:"Now",v:149},</p>
+<p class="p1">];</p>
+<p class="p1">function drawProj(proj,biasColor){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const canvas=document.getElementById('proj-canvas');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const W=canvas.offsetWidth||canvas.parentElement.offsetWidth||320;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>canvas.width=W*window.devicePixelRatio;canvas.height=230*window.devicePixelRatio;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>canvas.style.width=W+'px';canvas.style.height='230px';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ctx=canvas.getContext('2d');const dpr=window.devicePixelRatio;ctx.scale(dpr,dpr);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const PAD={top:20,right:14,bottom:28,left:54};const cw=W-PAD.left-PAD.right;const ch=230-PAD.top-PAD.bottom;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const allP=proj.map(p=&gt;p.upper).concat(proj.map(p=&gt;p.lower));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const lo=Math.min.apply(null,allP)-0.001;const hi=Math.max.apply(null,allP)+0.001;const n=proj.length;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>function xPos(i){return PAD.left+i*(cw/(n-1));}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>function yPos(v){return PAD.top+ch-(v-lo)/(hi-lo)*ch;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.fillStyle=C.card;ctx.fillRect(0,0,W,230);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.setLineDash([3,3]);ctx.strokeStyle='rgba(255,255,255,0.04)';ctx.lineWidth=1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let i=0;i&lt;=5;i++){const y=PAD.top+i*(ch/5);ctx.beginPath();ctx.moveTo(PAD.left,y);ctx.lineTo(PAD.left+cw,y);ctx.stroke();}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.setLineDash([]);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const entryY=yPos(proj[0].price);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.strokeStyle='rgba(255,255,255,0.08)';ctx.lineWidth=1;ctx.setLineDash([4,3]);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.beginPath();ctx.moveTo(PAD.left,entryY);ctx.lineTo(PAD.left+cw,entryY);ctx.stroke();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.setLineDash([]);ctx.fillStyle=C.muted;ctx.font='9px IBM Plex Mono,monospace';ctx.textAlign='right';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.fillText('entry',PAD.left+cw-2,entryY-4);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>proj.forEach(function(p,i){const x=xPos(i),y=yPos(p.upper);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let i=n-1;i&gt;=0;i--){ctx.lineTo(xPos(i),yPos(proj[i].lower));}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.closePath();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const grad=ctx.createLinearGradient(0,PAD.top,0,PAD.top+ch);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>grad.addColorStop(0,hex2rgba(biasColor,0.22));grad.addColorStop(1,hex2rgba(biasColor,0.03));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.fillStyle=grad;ctx.fill();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.beginPath();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>proj.forEach(function(p,i){const x=xPos(i),y=yPos(p.price);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.strokeStyle=biasColor;ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.stroke();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.beginPath();ctx.arc(xPos(0),yPos(proj[0].price),5,0,Math.PI*2);ctx.fillStyle=biasColor;ctx.fill();ctx.strokeStyle=C.bg;ctx.lineWidth=2;ctx.stroke();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.beginPath();ctx.arc(xPos(n-1),yPos(proj[n-1].price),4,0,Math.PI*2);ctx.fillStyle=C.card;ctx.fill();ctx.strokeStyle=biasColor;ctx.lineWidth=2;ctx.stroke();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.fillStyle=C.muted;ctx.font='10px IBM Plex Mono,monospace';ctx.textAlign='right';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>for(let i=0;i&lt;=5;i++){const v=lo+(i/5)*(hi-lo);const y=PAD.top+ch-i*(ch/5);ctx.fillText(v.toFixed(3),PAD.left-4,y+3);}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.textAlign='center';proj.forEach(function(p,i){ctx.fillText(p.s,xPos(i),230-6);});</p>
+<p class="p1">}</p>
+<p class="p1">function drawHist(data,currentSpread){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const canvas=document.getElementById('hist-canvas');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const W=canvas.offsetWidth||canvas.parentElement.offsetWidth||320;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>canvas.width=W*window.devicePixelRatio;canvas.height=200*window.devicePixelRatio;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>canvas.style.width=W+'px';canvas.style.height='200px';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const ctx=canvas.getContext('2d');const dpr=window.devicePixelRatio;ctx.scale(dpr,dpr);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const PAD={top:16,right:14,bottom:28,left:32};const cw=W-PAD.left-PAD.right;const ch=200-PAD.top-PAD.bottom;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const LO=80,HI=240;const n=data.length;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>function xPos(i){return PAD.left+i*(cw/(n-1));}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>function yPos(v){return PAD.top+ch-(v-LO)/(HI-LO)*ch;}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.fillStyle=C.card;ctx.fillRect(0,0,W,200);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.setLineDash([3,3]);ctx.strokeStyle='rgba(255,255,255,0.04)';ctx.lineWidth=1;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>[100,120,140,160,180,200,220,240].forEach(function(v){const y=yPos(v);if(y&gt;=PAD.top&amp;&amp;y&lt;=PAD.top+ch){ctx.beginPath();ctx.moveTo(PAD.left,y);ctx.lineTo(PAD.left+cw,y);ctx.stroke();}});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.setLineDash([]);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const avgY=yPos(169);ctx.strokeStyle='rgba(251,191,36,0.45)';ctx.lineWidth=1;ctx.setLineDash([5,3]);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.beginPath();ctx.moveTo(PAD.left,avgY);ctx.lineTo(PAD.left+cw,avgY);ctx.stroke();ctx.setLineDash([]);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.fillStyle=C.amber;ctx.font='9px IBM Plex Mono,monospace';ctx.textAlign='left';ctx.fillText('avg 169',PAD.left+2,avgY-4);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const nowY=yPos(currentSpread);ctx.strokeStyle='rgba(56,189,248,0.35)';ctx.lineWidth=1;ctx.setLineDash([3,3]);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.beginPath();ctx.moveTo(PAD.left,nowY);ctx.lineTo(PAD.left+cw,nowY);ctx.stroke();ctx.setLineDash([]);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.fillStyle=C.cyan;ctx.font='9px IBM Plex Mono,monospace';ctx.textAlign='left';ctx.fillText('now '+currentSpread,PAD.left+2,nowY+10);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.beginPath();ctx.moveTo(xPos(0),PAD.top+ch);data.forEach(function(p,i){ctx.lineTo(xPos(i),yPos(p.v));});ctx.lineTo(xPos(n-1),PAD.top+ch);ctx.closePath();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const grad=ctx.createLinearGradient(0,PAD.top,0,PAD.top+ch);grad.addColorStop(0,hex2rgba(C.green,0.28));grad.addColorStop(1,hex2rgba(C.green,0.02));ctx.fillStyle=grad;ctx.fill();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.beginPath();data.forEach(function(p,i){const x=xPos(i),y=yPos(p.v);i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);});ctx.strokeStyle=C.green;ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.stroke();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.fillStyle=C.muted;ctx.font='10px IBM Plex Mono,monospace';ctx.textAlign='center';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>data.forEach(function(p,i){if(i%4===0||i===n-1)ctx.fillText(p.q,xPos(i),200-6);});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>ctx.textAlign='right';[100,140,180,220].forEach(function(v){const y=yPos(v);if(y&gt;=PAD.top&amp;&amp;y&lt;=PAD.top+ch)ctx.fillText(v,PAD.left-2,y+3);});</p>
+<p class="p1">}</p>
+<p class="p1">function render(data){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const{us10y,de10y,eurusd,spread,perc,bias,proj}=data;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('t-us10y').textContent=us10y+'%';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('t-de10y').textContent=de10y+'%';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('t-spread').textContent=spread+' bps';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('t-perc').textContent=perc+'th';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('t-eurusd').textContent=eurusd.toFixed(4);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('stat-now').textContent=spread+' bps';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('stat-perc').textContent=perc+'th pct';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const bc=bias.color;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const biasCard=document.getElementById('bias-card');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>biasCard.style.borderLeftColor=bc;biasCard.style.borderColor=hex2rgba(bc,0.18);biasCard.style.borderLeftWidth='3px';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const badge=document.getElementById('bias-badge');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>badge.textContent=bias.label;badge.style.color=bc;badge.style.borderColor=hex2rgba(bc,0.35);badge.style.background=hex2rgba(bc,0.12);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.querySelectorAll('.seg').forEach(function(el){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const n=parseInt(el.getAttribute('data-n'));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const lit=bias.score&gt;0?(n&gt;0&amp;&amp;n&lt;=bias.score):bias.score&lt;0?(n&lt;0&amp;&amp;n&gt;=bias.score):n===0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>el.style.background=lit?(bias.score&gt;0?C.green:bias.score&lt;0?C.red:C.amber):C.muted2;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('conviction-txt').textContent='CONVICTION '+Math.round(bias.conviction*100)+'%';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const reasonsEl=document.getElementById('reasons');reasonsEl.innerHTML='';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>bias.reasons.forEach(function(r){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const div=document.createElement('div');div.className='reason';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const dot=document.createElement('div');dot.className='reason-dot';dot.style.background=r.d&gt;0?C.green:r.d&lt;0?C.red:C.muted;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const txt=document.createElement('div');txt.className='reason-txt';txt.textContent=r.t;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>div.appendChild(dot);div.appendChild(txt);reasonsEl.appendChild(div);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const delta=proj[proj.length-1].price-proj[0].price;const pips=Math.round(delta*10000);const pipColor=delta&gt;=0?C.green:C.red;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('pip-badge').textContent=(delta&gt;0?'▲':'▼')+' '+Math.abs(pips)+' pips';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('pip-badge').style.color=pipColor;document.getElementById('pip-badge').style.background=hex2rgba(pipColor,0.1);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('pip-arrow').textContent=delta&gt;=0?'↗':'↘';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('pip-val').textContent=(pips&gt;=0?'+':'')+pips+' pips (T+3 projection)';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('pip-val').style.color=pipColor;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('pip-sub').textContent=proj[0].price.toFixed(4)+' → '+proj[proj.length-1].price.toFixed(4)+' — indicative only, not a forecast';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>setTimeout(function(){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>drawProj(proj,bc);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>drawHist(HIST.slice(0,-1).concat([{q:'Now',v:spread}]),spread);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>},60);</p>
+<p class="p1">}</p>
+<p class="p1">let cdVal=30;let cdInterval=null;const CIRC=94.25;</p>
+<p class="p1">function updateRing(sec){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const progress=(sec/30)*CIRC;const el=document.getElementById('ring-progress');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>el.setAttribute('stroke-dashoffset',(CIRC-progress).toFixed(2));el.setAttribute('stroke',sec&lt;8?C.amber:C.cyan);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('ring-txt').textContent=sec+'s';</p>
+<p class="p1">}</p>
+<p class="p1">function startCountdown(){clearInterval(cdInterval);cdVal=30;updateRing(30);cdInterval=setInterval(function(){cdVal--;if(cdVal&lt;0){cdVal=30;}updateRing(cdVal);},1000);}</p>
+<p class="p1">let refreshTimer=null;</p>
+<p class="p1">function scheduleRefresh(){clearTimeout(refreshTimer);refreshTimer=setTimeout(function(){loadData(true);},30000);}</p>
+<p class="p1">let lastGood=null;</p>
+<p class="p1">async function loadData(silent){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const btn=document.getElementById('btn-refresh');btn.disabled=true;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(!silent)showLoading(true);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>try{</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const res=await fetch('https://api.anthropic.com/v1/messages',{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>method:'POST',</p>
+<p class="p1"><span class="Apple-converted-space">      </span>headers:{'Content-Type':'application/json'},</p>
+<p class="p1"><span class="Apple-converted-space">      </span>body:JSON.stringify({</p>
+<p class="p1"><span class="Apple-converted-space">        </span>model:'claude-sonnet-4-20250514',max_tokens:800,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>tools:[{type:'web_search_20250305',name:'web_search'}],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>messages:[{role:'user',content:'Search for the current US 10-year Treasury yield, German 10-year Bund yield, and EUR/USD spot rate right now today. Respond ONLY with a raw JSON object, no markdown, no backticks, no explanation: {"us10y":&lt;number&gt;,"de10y":&lt;number&gt;,"eurusd":&lt;number&gt;}'}]</p>
+<p class="p1"><span class="Apple-converted-space">      </span>})</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const json=await res.json();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const txt=json.content.map(function(b){return b.text||'';}).join(' ');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const m=txt.match(/\{[^{}]*"us10y"[^{}]*\}/);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!m)throw new Error('parse');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const r=JSON.parse(m[0]);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(!r.us10y||!r.de10y||!r.eurusd)throw new Error('missing');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>hydrate(r.us10y,r.de10y,r.eurusd,false);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}catch(e){</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if(lastGood){hydrate(lastGood.us10y,lastGood.de10y,lastGood.eurusd,true);}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else{hydrate(4.27,2.79,1.0965,true);}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}finally{btn.disabled=false;showLoading(false);startCountdown();scheduleRefresh();}</p>
+<p class="p1">}</p>
+<p class="p1">function hydrate(us10y,de10y,eurusd,cached){</p>
+<p class="p1"><span class="Apple-converted-space">  </span>lastGood={us10y,de10y,eurusd};</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const spread=Math.round((us10y-de10y)*100);const perc=pct(spread,101,227);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const bias=calcBias(spread,perc,spread-169);const proj=buildProj(bias,eurusd);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const stamp=new Date().toLocaleTimeString('en-GB');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('stamp').textContent=stamp;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const dot=document.getElementById('live-dot');const liveTxt=document.getElementById('live-txt');const warnTxt=document.getElementById('warn-txt');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>if(cached){dot.classList.add('cached');liveTxt.textContent='CACHED · '+stamp;liveTxt.style.color=C.amber;warnTxt.style.display='inline';warnTxt.textContent='⚠ Live fetch unavailable — last known values';}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>else{dot.classList.remove('cached');liveTxt.textContent='LIVE · '+stamp;liveTxt.style.color=C.muted;warnTxt.style.display='none';}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>render({us10y,de10y,eurusd,spread,perc,bias,proj});</p>
+<p class="p1">}</p>
+<p class="p1">function showLoading(show){document.getElementById('loading').style.display=show?'flex':'none';document.getElementById('app').style.display=show?'none':'block';}</p>
+<p class="p1">function manualRefresh(){clearTimeout(refreshTimer);loadData(false);}</p>
+<p class="p1">let resizeTimer=null;</p>
+<p class="p1">window.addEventListener('resize',function(){clearTimeout(resizeTimer);resizeTimer=setTimeout(function(){if(lastGood){const spread=Math.round((lastGood.us10y-lastGood.de10y)*100);const perc=pct(spread,101,227);const bias=calcBias(spread,perc,spread-169);const proj=buildProj(bias,lastGood.eurusd);drawProj(proj,bias.color);drawHist(HIST.slice(0,-1).concat([{q:'Now',v:spread}]),spread);}},200);});</p>
+<p class="p1">loadData(false);</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
